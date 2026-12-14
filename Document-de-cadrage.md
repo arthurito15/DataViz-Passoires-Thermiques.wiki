@@ -4,7 +4,7 @@
 
 **Projet de DataViz — Master 2, Université Claude Bernard Lyon 1**  
 **Version :** 1.0 — décembre 2026  
-**Équipe :** à compléter  
+**Équipe :15 
 **Dépôt GitHub :** https://github.com/arthurito15/DataViz-Passoires-Thermiques  
 **Démonstrateur de référence :** https://lifehabitschanger.github.io/
 
@@ -402,10 +402,11 @@ Les rôles sont indicatifs et chaque membre devra contribuer à la conception et
 
 | Rôle | Responsabilités | Membre |
 |---|---|---|
-| Coordination et documentation | planning, cadrage, suivi, cohérence globale | À compléter |
-| Données et qualité | collecte, nettoyage, jointures, indicateurs | À compléter |
-| Cartographie et D3.js | carte, projections, interactions géographiques | À compléter |
-| Graphiques et simulateur | graphiques sociaux, réglementation, What-if | À compléter |
+| Coordination et documentation | planning, cadrage, suivi, cohérence globale | Konkobo Ulrich Arthur |
+| Données et qualité | collecte, nettoyage, jointures, indicateurs | Aurore Takouezim |
+| Cartographie et D3.js | carte, projections, interactions géographiques | Konkobo Ulrich Arthur |
+| Graphiques et simulateur | graphiques sociaux, réglementation, What-if | Aurore Takouezim
+ |
 
 ### Sessions de travail
 
