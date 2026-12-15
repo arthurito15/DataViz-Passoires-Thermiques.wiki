@@ -16,7 +16,7 @@ THERMO-DATA est une application web de visualisation interactive consacrée à l
 
 L'application combinera une carte interactive, des graphiques comparatifs, des filtres territoriaux et un simulateur « what-if ». Ce dernier permettra à l'utilisateur de modifier des hypothèses de rénovation et d'observer immédiatement leur effet théorique sur la composition du parc diagnostiqué. Le simulateur sera pédagogique : il ne constituera ni une prédiction immobilière, ni une estimation officielle des rénovations nécessaires.
 
-Le projet s'appuiera principalement sur les données ouvertes des diagnostics de performance énergétique (ADEME), les indicateurs territoriaux de revenus et de pauvreté de l'INSEE et des référentiels géographiques permettant de représenter les communes. La réalisation des visualisations sera effectuée avec **D3.js v7**, conformément aux consignes du cours.
+Le projet s'appuiera principalement sur les données ouvertes des diagnostics de performance énergétique (ADEME), les indicateurs territoriaux de revenus et de pauvreté de l'INSEE, les donnees méteo des cinq dernieres années de l'API Open-Metéo  et des référentiels géographiques permettant de représenter les communes. La réalisation des visualisations sera effectuée avec **D3.js v7**, conformément aux consignes du cours.
 
 ## 2. Problématique et besoin
 
