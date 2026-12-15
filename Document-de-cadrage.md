@@ -1,9 +1,10 @@
+# Document de cadrage — THERMO-DATA
 
 ## Cartographie et analyse de la précarité énergétique en France
 
 **Projet de DataViz — Master 2, Université Claude Bernard Lyon 1**  
 **Version :** 1.0 — décembre 2026  
-**Équipe :** à compléter  
+**Équipe :15 
 **Dépôt GitHub :** https://github.com/arthurito15/DataViz-Passoires-Thermiques  
 **Démonstrateur de référence :** https://lifehabitschanger.github.io/
 
@@ -15,33 +16,30 @@ THERMO-DATA est une application web de visualisation interactive consacrée à l
 
 L'application combinera une carte interactive, des graphiques comparatifs, des filtres territoriaux et un simulateur « what-if ». Ce dernier permettra à l'utilisateur de modifier des hypothèses de rénovation et d'observer immédiatement leur effet théorique sur la composition du parc diagnostiqué. Le simulateur sera pédagogique : il ne constituera ni une prédiction immobilière, ni une estimation officielle des rénovations nécessaires.
 
-Le projet s'appuiera principalement sur les données ouvertes des diagnostics de performance énergétique (ADEME), les indicateurs territoriaux de revenus et de pauvreté de l'INSEE et des référentiels géographiques permettant de représenter les communes. La réalisation des visualisations sera effectuée avec **D3.js v7**, conformément aux consignes du cours.
+Le projet s'appuiera principalement sur les données ouvertes des diagnostics de performance énergétique (ADEME), les indicateurs territoriaux de revenus et de pauvreté de l'INSEE, les donnees méteo des cinq dernieres années de l'API Open-Metéo  et des référentiels géographiques permettant de représenter les communes. La réalisation des visualisations sera effectuée avec **D3.js v7**, conformément aux consignes du cours.
 
 ## 2. Problématique et besoin
 
-La performance énergétique des logements est un enjeu environnemental, économique et social. Les logements classés F ou G, souvent qualifiés de « passoires thermiques », peuvent être associés à des consommations énergétiques élevées et à des difficultés pour les ménages qui les occupent. Cependant, leur répartition n'est pas uniforme sur le territoire. Il est donc utile de comprendre où se concentrent les diagnostics les moins performants et d'examiner si ces territoires présentent également des niveaux de revenus plus faibles ou des taux de pauvreté plus élevés.
+Les logements classés F et G au diagnostic de performance énergétique (DPE), dits « passoires thermiques », sont progressivement exclus du marché locatif : les G depuis le 1er janvier 2025, les F à partir de 2028 et les E à partir de 2034 (France métropolitaine). Leur répartition sur le territoire n'est pas uniforme, et il est difficile de savoir si elle recoupe celle des ménages les plus modestes, pour qui les factures de chauffage pèsent davantage dans le budget et qui, lorsqu'ils sont propriétaires, ont le moins de moyens de rénover. Il est donc utile de comprendre où se concentrent les diagnostics les moins performants, et si ces territoires présentent aussi des revenus plus faibles ou des taux de pauvreté plus élevés. Or les données existent, mais elles sont publiées par différents organismes, à des échelles et selon des millésimes qui ne coïncident pas toujours, et les outils qui les affichent le font surtout sous forme de cartes thématiques ou sous accès restreint. THERMO-DATA répond au besoin de réunir ces informations dans une interface ouverte, lisible et interactive, qui permet à un acteur territorial, à un journaliste ou à un citoyen d'explorer les disparités, de comparer des communes et de situer leur exposition au calendrier réglementaire. Nous parlons de précarité énergétique « potentielle » : nos données ne mesurent pas le taux d'effort énergétique des ménages, et une relation observée entre indicateurs communaux ne dit rien sur la situation de chaque ménage (limite de l'analyse écologique).
 
-Les données existent, mais elles sont publiées par différents organismes, à des échelles et selon des millésimes qui ne coïncident pas toujours. THERMO-DATA répond au besoin de réunir ces informations dans une interface lisible et interactive. La visualisation doit permettre à un citoyen, un étudiant, un journaliste ou un acteur territorial d'explorer les disparités, de comparer des communes et de mieux comprendre les enjeux associés au calendrier réglementaire.
 
 **Question centrale :**  
-*Les communes présentant les niveaux de vie les plus faibles sont-elles également celles où la part des logements diagnostiqués classés F et G est la plus élevée, et quels territoires présentent les enjeux les plus importants au regard des échéances réglementaires ?*
+1. Où se concentrent les communes dont le parc diagnostiqué compte la plus grande part de logements F et G ?
+2. Les communes les plus pauvres ont-elles une part de F et G plus élevée, et cette relation change-t-elle selon la rigueur climatique ?
+3. Quelles communes ont la plus grande part de diagnostics concernés par chaque échéance (G, F, E), en tenant compte du poids du parc locatif ? Les données étant agrégées par commune, nous ne désignons pas des logements individuels mais des parts de diagnostics.
 
-Cette question sera étudiée comme une question d'association statistique et de comparaison territoriale. Le projet ne cherchera pas à démontrer une causalité entre pauvreté et performance énergétique.
 
 ## 3. Public cible et tâches proposées
 
-### Public principal
+**Public principal**: Les élus locaux et chargés de mission en collectivité, qui doivent situer leur territoire par rapport aux autres pour orienter une politique de rénovation (aides, repérage, communication).
+**Public secondaire**: journalistes de données et citoyens
+intéressés. Aucune compétence statistique n'est supposée : les notions de classe DPE, de taux de pauvreté et de DJU sont expliquées dans l'interface.
 
-- **Citoyens et locataires :** comprendre la situation énergétique de leur territoire.
-- **Collectivités et acteurs locaux :** repérer les communes qui cumulent plusieurs indicateurs défavorables.
-- **Journalistes, associations et étudiants :** explorer et communiquer des données territoriales.
-- **Étudiants et enseignants :** observer un cas concret de croisement de données ouvertes et de visualisation interactive.
+**Trois tâches principales**
 
-### Trois tâches principales
-
-1. **Repérer les territoires les plus concernés.** L'utilisateur sélectionne une région ou un département, observe la carte des communes et identifie celles où la proportion de diagnostics F et G est élevée. Cette tâche est prioritaire car la dimension géographique constitue l'entrée principale de l'analyse.
-2. **Comparer précarité énergétique et situation socio-économique.** L'utilisateur examine le revenu médian et le taux de pauvreté en regard de la part de diagnostics F et G. Cette tâche permet d'explorer les éventuelles inégalités territoriales, sans confondre corrélation et causalité.
-3. **Explorer les échéances et tester des scénarios de rénovation.** L'utilisateur visualise les parts de diagnostics E, F et G concernées par les différentes échéances, puis modifie des hypothèses de rénovation dans un simulateur. Cette tâche transforme les constats en scénarios pédagogiques compréhensibles.
+1. **Repérer les territoires les plus concernés:** Identifier, pour un département choisi, les communes où la part de diagnostics F et G est la plus élevée (par exemple les dix premières) et les comparer à la moyenne départementale. 
+2. **Comparer précarité énergétique et situation socio-économique & climatique :** Déterminer si les communes à forte pauvreté ont une part de F et G plus élevée que les autres, et si la réponse diffère entre communes de climat rude et de climat doux.
+3. **Explorer et situer :** Pour une commune choisie, lire la part de diagnostics G, F et E concernés par chaque échéance, la part de ménages locataires, et la situer par rapport à des communes de profil proche (pauvreté et climat comparables).
 
 ## 4. Périmètre fonctionnel et visualisations
 
@@ -132,24 +130,25 @@ Résultats affichés :
 Les calculs devront être cohérents avec les effectifs de départ, empêcher les valeurs négatives et afficher les hypothèses appliquées.
 
 ## 5. Sources de données choisies
+**Périmètre :** France métropolitaine. L'analyse principale porte sur les
+communes de 2 000 habitants et plus, seules couvertes par la répartition
+complète A à G. Il s'agit des logements existants diagnostiqués depuis le 1er juillet 2021 et 2026.
+### 5.1 Données DPE par commune,  répartition A à G (Terralyse, millésime 2026)
 
-### 5.1 Données DPE de l'ADEME
+**Source principale :** [performance énergétique du parc de logements par commune](https://www.data.gouv.fr/datasets/performance-energetique-du-parc-de-logements-par-commune-dpe-millesime-2026) 
+[DPE Logements existants (depuis juillet 2021)](https://data.ademe.fr/datasets/meg-83tjwtg8dyz4vv7h1dqe) 
+**API et présentation :** [API DPE logements](https://www.data.gouv.fr/dataservices/api-dpe-logements)
 
-**Source principale :** [DPE Logements existants depuis juillet 2021 — ADEME](https://data.ademe.fr/datasets/meg-83tjwtg8dyz4vv7h1dqe)  
-**API et présentation :** [API DPE logements — data.gouv.fr](https://www.data.gouv.fr/dataservices/api-dpe-logements)
-
-Intérêt :
-- étiquette énergie A à G ;
+Intérêt : 
+- étiquette énergie A à G par commune ;
 - classe GES ;
 - caractéristiques du logement et du diagnostic ;
 - possibilité d'étudier les diagnostics selon les caractéristiques disponibles.
 
 Limites :
-- un diagnostic n'est pas nécessairement un logement unique dans le temps ;
-- les logements sans diagnostic récent ne sont pas représentés ;
-- les diagnostics sont réalisés dans des contextes particuliers (vente, location, construction, etc.) ;
-- les champs disponibles et leur qualité doivent être vérifiés avant traitement ;
-- les données individuelles peuvent être volumineuses et nécessiter un prétraitement.
+-  5 521 communes de 2 000 habitants et plus ; diagnostics réalisés depuis juillet
+2021 uniquement, majoritairement lors de ventes ou de locations, donc échantillon
+non représentatif du parc ; Paris, Lyon et Marseille comptées par arrondissement
 
 Le périmètre principal envisagé est celui des logements existants diagnostiqués depuis le 1er juillet 2021. Les logements neufs ne seront ajoutés que si cela répond à une question clairement définie et si leur intégration est méthodologiquement cohérente.
 
@@ -401,10 +400,11 @@ Les rôles sont indicatifs et chaque membre devra contribuer à la conception et
 
 | Rôle | Responsabilités | Membre |
 |---|---|---|
-| Coordination et documentation | planning, cadrage, suivi, cohérence globale | À compléter |
-| Données et qualité | collecte, nettoyage, jointures, indicateurs | À compléter |
-| Cartographie et D3.js | carte, projections, interactions géographiques | À compléter |
-| Graphiques et simulateur | graphiques sociaux, réglementation, What-if | À compléter |
+| Coordination et documentation | planning, cadrage, suivi, cohérence globale | Konkobo Ulrich Arthur |
+| Données et qualité | collecte, nettoyage, jointures, indicateurs | Aurore Takouezim |
+| Cartographie et D3.js | carte, projections, interactions géographiques | Konkobo Ulrich Arthur |
+| Graphiques et simulateur | graphiques sociaux, réglementation, What-if | Aurore Takouezim
+ |
 
 ### Sessions de travail
 
