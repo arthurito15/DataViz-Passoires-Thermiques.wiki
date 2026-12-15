@@ -133,8 +133,8 @@ Les calculs devront être cohérents avec les effectifs de départ, empêcher le
 **Périmètre :** France métropolitaine. L'analyse principale porte sur les
 communes de 2 000 habitants et plus, seules couvertes par la répartition
 complète A à G. Il s'agit des logements existants diagnostiqués depuis le 1er juillet 2021 et 2026.
-### 5.1 Données DPE par commune,  répartition A à G (Terralyse, millésime 2026)
 
+### 5.1 Données DPE par commune,  répartition A à G (Terralyse, millésime 2026)
 **Source principale :** [performance énergétique du parc de logements par commune](https://www.data.gouv.fr/datasets/performance-energetique-du-parc-de-logements-par-commune-dpe-millesime-2026) 
 [DPE Logements existants (depuis juillet 2021)](https://data.ademe.fr/datasets/meg-83tjwtg8dyz4vv7h1dqe) 
 **API et présentation :** [API DPE logements](https://www.data.gouv.fr/dataservices/api-dpe-logements)
@@ -143,68 +143,52 @@ Intérêt :
 - étiquette énergie A à G par commune ;
 - classe GES ;
 - caractéristiques du logement et du diagnostic ;
+- comparaison avec la moyenne départementale ;
 - possibilité d'étudier les diagnostics selon les caractéristiques disponibles.
 
 Limites :
--  5 521 communes de 2 000 habitants et plus ; diagnostics réalisés depuis juillet
-2021 uniquement, majoritairement lors de ventes ou de locations, donc échantillon
-non représentatif du parc ; Paris, Lyon et Marseille comptées par arrondissement
+- 5 521 communes de 2 000 habitants et plus ;
+- Diagnostics réalisés depuis juillet 2021 uniquement, majoritairement lors de ventes ou de locations, donc échantillon
+non représentatif du parc ; 
+- Paris, Lyon et Marseille comptées par arrondissement.
 
-Le périmètre principal envisagé est celui des logements existants diagnostiqués depuis le 1er juillet 2021. Les logements neufs ne seront ajoutés que si cela répond à une question clairement définie et si leur intégration est méthodologiquement cohérente.
+### 5.2 DPE agrégé, parts F-G et E-F-G (alerte-dpe)
+**Source principale :** [DPE des logements en France — Agrégats par commune, département et région 2026](https://www.data.gouv.fr/datasets/diagnostics-de-performance-energetique-dpe-des-logements-en-france-agregats-par-commune-departement-et-region-2026)
 
-### 5.2 DPE agrégés par commune
+Intérêt : près de 35 000 communes (34 910) avec nombre de DPE, part F-G et part E-F-G.
 
-**Source complémentaire :** [Performance énergétique du parc de logements par commune — millésime 2026](https://www.data.gouv.fr/datasets/performance-energetique-du-parc-de-logements-par-commune-dpe-millesime-2026)
+Limites : 
+- Pas de distinction entre F et G ; 
+- 38 % des communes ont moins de 30 DPE, donc des pourcentages instables ; 
 
-Intérêt :
-- répartition des diagnostics par classe A à G ;
-- part des diagnostics F et G ;
-- part des classes performantes ;
-- comparaison avec la moyenne départementale ;
-- format agrégé plus adapté à une première carte nationale.
-
-Limites :
-- couverture limitée aux communes présentes dans le fichier ;
-- nombre de diagnostics variable selon les communes ;
-- indicateurs issus de diagnostics, pas d'un recensement exhaustif de tous les logements ;
-- il faudra documenter le producteur, le millésime, la méthode d'agrégation et la date de téléchargement.
-
-**Autre ressource utile :** [Agrégats DPE par commune, département et région — data.gouv.fr](https://www.data.gouv.fr/datasets/diagnostics-de-performance-energetique-dpe-des-logements-en-france-agregats-par-commune-departement-et-region-2026).
-
-Cette source pourra servir de solution de repli ou de comparaison, après vérification de sa méthode et de son millésime. Il ne faudra pas mélanger directement plusieurs agrégations sans vérifier qu'elles utilisent le même périmètre.
+Usage : exploration des petites communes avec seuil minimal de
+DPE, et recoupement de cohérence avec 5.1.
 
 ### 5.3 Revenus et pauvreté — INSEE Filosofi
 
 **Source :** [Indicateurs sur les revenus et la pauvreté au niveau local en 2023](https://www.insee.fr/fr/statistiques/8984752)
 
-Indicateurs recherchés :
-- niveau de vie médian ;
-- taux de pauvreté ;
-- code géographique de la commune.
-
 Intérêt : mettre en regard la situation socio-économique des communes et leurs indicateurs DPE.
 
 Limites :
-- les millésimes des revenus et des DPE peuvent différer ;
+- millésime 2023 décalé par rapport au DPE, non comparable aux millésimes antérieurs;
 - certains indicateurs ne sont pas diffusés pour toutes les communes, notamment en raison du secret statistique ;
 - la disponibilité des variables dépend de la taille de la population et des règles de diffusion ;
-- la documentation INSEE devra être consultée avant toute interprétation.
 
-Le millésime 2023 est le dernier disponible dans la source identifiée lors du cadrage. L'INSEE signale des changements méthodologiques entre Filosofi et Filosofi 2 : les séries de millésimes différents ne devront donc pas être comparées sans précaution.
+### 5.4 Météo : degrés-jours unifiés (DJU) calculés à partir de l'API Open-Meteo
 
-### 5.4 Référentiels géographiques
-
-**Source envisagée :** [france-geojson — GitHub](https://github.com/gregoiredavid/france-geojson)
+**Source principale :** [Indice de rigueur - Degrés-jours unifiés aux niveaux national, régional et départemental (DJU départementaux du SDES)](https://www.statistiques.developpement-durable.gouv.fr/indice-de-rigueur-degres-jours-unifies-aux-niveaux-national-regional-et-departemental)
+[Open météo](https://open-meteo.com/)
 
 Intérêt :
-- contours géographiques pour les cartes ;
-- association des formes géographiques avec les codes INSEE des communes.
+- C'est un indicateur de rigueur hivernale propre à chaque commune, calculé dans le script de préparation à partir des températures journalières, en moyenne sur les cinq hivers 2021-22 à 2025-26, soit la même fenêtre que les DPE.
 
 Limites :
-- vérifier le millésime du découpage territorial ;
-- vérifier le format et la granularité des fichiers ;
-- s'assurer que les codes géographiques correspondent à ceux des données DPE et INSEE.
-
+- Données de réanalyse, moins fiables en montagne ; seuil de température et saison de chauffe à documenter ; 
+- cinq hivers mesurent une rigueur récente, pas un climat.
+**Référentiel géographique.** contours géographiques pour les cartes, association des formes géographiques avec les codes INSEE des communes.
+[France-geojson](https://github.com/gregoiredavid/france-geojson)
+ 
 ### 5.5 Sources réglementaires
 
 - [Service-Public — Diagnostic de performance énergétique](https://www.service-public.fr/particuliers/actualites/A14608)
@@ -217,20 +201,23 @@ Ces pages seront utilisées pour documenter les échéances et les précautions 
 La clé de jointure privilégiée sera le **code officiel géographique de la commune (code INSEE)**.
 
 Étapes :
-1. télécharger les données DPE agrégées et noter leur date, leur millésime et leur licence ;
-2. télécharger les indicateurs INSEE et leur documentation ;
-3. récupérer le référentiel géographique correspondant ;
-4. normaliser les codes commune (chaînes de caractères, zéros initiaux conservés) ;
-5. vérifier les doublons, les valeurs manquantes et les communes non appariées ;
-6. effectuer une jointure contrôlée sur le code INSEE ;
-7. produire un fichier agrégé final documenté pour la visualisation ;
-8. comparer les totaux et proportions avant et après fusion.
-
-Les codes INSEE doivent être conservés comme chaînes de caractères. Les noms de communes seuls ne constituent pas une clé de jointure fiable.
+1. Télécharger les données DPE agrégées et noter leur date, leur millésime et leur licence ;
+2. Télécharger les indicateurs INSEE et leur documentation ;
+3. Récupérer le référentiel géographique correspondant ;
+4. Normaliser les codes commune (chaînes de caractères, zéros initiaux conservés) ;
+5. Vérifier les doublons, les valeurs manquantes et les communes non appariées ;
+6. Appeller l'API météo une fois par commune pour calculer les DJU;
+7. Effectuer une jointure contrôlée sur le code INSEE ;
+8. Produire un fichier agrégé final documenté pour la visualisation ;
+9. Comparer les totaux et proportions avant et après fusion.
 
 ### Plan de secours
 
-Si l'API ou les fichiers DPE détaillés sont trop volumineux, instables ou difficiles à traiter dans le temps imparti, le projet utilisera en priorité le fichier DPE déjà agrégé par commune. Si la jointure avec Filosofi 2023 présente trop de valeurs manquantes ou des incompatibilités géographiques, une analyse DPE seule sera conservée pour la carte nationale, tandis que l'analyse sociale sera limitée aux communes correctement appariées. Le périmètre réduit sera indiqué dans l'interface et dans le rapport.
+Si l'API ou les fichiers DPE détaillés sont trop volumineux, instables ou difficiles à traiter dans le temps imparti, le projet utilisera en priorité le fichier DPE déjà agrégé par commune. Si la jointure avec Filosofi 2023 présente trop de valeurs manquantes ou des incompatibilités géographiques, une analyse DPE seule sera conservée pour la carte nationale, tandis que l'analyse sociale sera limitée aux communes correctement appariées. Le périmètre réduit sera indiqué dans l'interface et dans le rapport. Si l'API Open-Meteo est trop lent, on utilisera le DJU départementaux du SDES.
+
+### Limites transversales
+Les DPE décrivent des logements diagnostiqués, non l'ensemble du parc ; les millésimes
+diffèrent (DPE 2021-2026, Filosofi et recensement 2023, météo 2021 - 2025-26) ; les indicateurs sont agrégés par commune ; les petites communes ont des parts instables.
 
 ## 6. Travaux importants et inspirations
 
@@ -248,44 +235,42 @@ Apport pour THERMO-DATA : reprendre le principe d'une interface où l'utilisateu
 
 Amélioration envisagée : relier les paramètres à un territoire sélectionné et afficher clairement les hypothèses, les limites et les valeurs de départ.
 
-### 6.2 Observatoire du DPE par département et commune
+### 6.2 Carte Open Data (atlas communal, réutilisation data.gouv)
 
-Lien : https://www.data.gouv.fr/reuses/observatoire-du-dpe-par-departement-et-par-commune
-
-Intérêt :
-- exploration à plusieurs échelles géographiques ;
-- présentation de données DPE agrégées ;
-- comparaison entre communes et départements.
-
-Apport pour THERMO-DATA : s'inspirer de la navigation territoriale et des indicateurs synthétiques.
-
-Amélioration envisagée : ajouter une dimension socio-économique, une analyse croisée des revenus et un simulateur de scénarios.
-
-### 6.3 Performance énergétique des logements, commune par commune
-
-Lien : https://www.data.gouv.fr/reuses/performance-energetique-des-logements-dpe-commune-par-commune
+Lien : https://www.data.gouv.fr/reuses/performance-energetique-des-logements-dpe-commune-par-commune | https://carte-open-data.fr/carte/part-dpe-fg
 
 Intérêt :
 - carte interactive des communes ;
-- part des passoires F et G ;
-- consultation des indicateurs à l'échelle communale.
+-  organisé en thématiques : niveau de vie, taux de pauvreté, passoires (F ou G), consommation médiane, météo 2021-2025, 
+- Superposition de deux calques 
+- Fiche par commune et partage par lien.
 
 Apport pour THERMO-DATA : s'inspirer de la carte, de la fiche commune et des indicateurs cartographiés.
 
-Amélioration envisagée : enrichir la lecture territoriale par les revenus, le taux de pauvreté et les échéances réglementaires.
+Amélioration envisagée : dans les calques que nous avons consultés, le DPE est regroupé en « F ou G » et « A, B ou C », sans distinction de G, F et E.
 
-### 6.4 Références techniques
+### 6.3 Observatoire DPE (Hello Watt)
+
+Lien : https://hellowatt.fr/renovation/diagnostic-performance-energetique/observatoire
+
+Intérêt :
+- Permet de retrouver le DPE d'un logement ; 
+- Filtre par étiquette.
+
+Amélioration envisagée : centré sur le logement individuel plutôt que sur la comparaison de territoires.
+
+### 7. Références techniques
 
 - [D3.js](https://github.com/d3/d3) : bibliothèque principale de visualisation.
 - [D3-geo](https://github.com/d3/d3-geo) : projections cartographiques et géométries.
 - [TopoJSON](https://github.com/topojson/topojson) : représentation compacte des frontières géographiques.
 - [France GeoJSON](https://github.com/gregoiredavid/france-geojson) : contours administratifs français.
 
-Ces références techniques ne sont pas des études sur la précarité énergétique ; elles sont retenues pour leur utilité dans la conception et le développement des visualisations.
+Ces références techniques sont retenues pour leur utilité dans la conception et le développement des visualisations.
 
-## 7. Approche méthodologique et traitement des données
+## 8. Approche méthodologique et traitement des données
 
-### 7.1 Préparation
+### 8.1 Préparation
 
 - inspection des fichiers et de leurs dictionnaires ;
 - sélection des champs utiles ;
@@ -296,7 +281,7 @@ Ces références techniques ne sont pas des études sur la précarité énergét
 - agrégation par code commune si nécessaire ;
 - contrôle des doublons et de la cohérence des effectifs.
 
-### 7.2 Indicateurs
+### 8.2 Indicateurs
 
 Indicateurs principaux :
 - **Nombre de diagnostics valides** : nombre d'enregistrements retenus dans le périmètre défini.
@@ -306,9 +291,7 @@ Indicateurs principaux :
 - **Niveau de vie médian** : indicateur INSEE au niveau communal.
 - **Taux de pauvreté** : indicateur INSEE au niveau communal, selon la définition et le seuil documentés par l'INSEE.
 
-Les dénominateurs devront être explicités. Une valeur manquante ne sera jamais transformée automatiquement en zéro.
-
-### 7.3 Analyse statistique
+### 8.3 Analyse statistique
 
 - statistiques descriptives ;
 - distributions et comparaisons par région/département ;
@@ -318,7 +301,7 @@ Les dénominateurs devront être explicités. Une valeur manquante ne sera jamai
 
 Les résultats seront accompagnés du nombre de communes incluses et de la couverture des données. Les communes sans indicateur INSEE ou avec trop peu de diagnostics ne seront pas silencieusement exclues : leur absence sera documentée.
 
-## 8. Conception technique
+## 9. Conception technique
 
 ### Technologies
 
@@ -391,31 +374,31 @@ Les fichiers volumineux ou soumis à des contraintes de diffusion ne seront pas 
 - dépôt GitHub comme espace central du code et du suivi ;
 - GitHub Issues pour les tâches, anomalies et questions ;
 - GitHub Projects pour visualiser l'avancement ;
-- échanges rapides via [outil à confirmer : WhatsApp, Discord, Slack ou email] ;
-- réunions de synchronisation [fréquence à définir].
+- échanges rapides via WhatsApp et email ;
+- réunions de synchronisation une fois par semaine.
 
 ### Répartition des rôles
 
 Les rôles sont indicatifs et chaque membre devra contribuer à la conception et au code des visualisations.
 
-| Rôle | Responsabilités | Membre |
-|---|---|---|
-| Coordination et documentation | planning, cadrage, suivi, cohérence globale | Konkobo Ulrich Arthur |
-| Données et qualité | collecte, nettoyage, jointures, indicateurs | Aurore Takouezim |
-| Cartographie et D3.js | carte, projections, interactions géographiques | Konkobo Ulrich Arthur |
-| Graphiques et simulateur | graphiques sociaux, réglementation, What-if | Aurore Takouezim
- |
+| Rôle | Responsabilités | Principal | Suppléant |
+|---|---|---| ---|
+| Coordination et documentation | planning, cadrage, suivi, cohérence globale | Aurore Takouezim| Konkobo Ulrich Arthur |
+|Design| maquettes, palette, lisibilité, cohérence de l'interface| Konkobo Ulrich Arthur| Aurore Takouezim|
+| Données et qualité | script de préparation, jointures, DJU,
+contrôles | Aurore Takouezim | |
+| Cartographie et D3.js | carte, projections, interactions géographiques | Konkobo Ulrich Arthur | |
+| Graphiques et simulateur | graphiques sociaux, réglementation, What-if | Aurore Takouezim| |
+| Documentation| wiki, dictionnaire des données, limites, suivi| Aurore Takouezim| |
 
 ### Sessions de travail
 
-À compléter collectivement :
 - session 1 : validation du cadrage et des sources ;
-- session 2 : exploration, nettoyage et jointure ;
-- session 3 : validation des maquettes ;
-- session 4 : développement et intégration ;
-- session 5 : tests, corrections et préparation de la démonstration.
-
-Les dates et la participation de chaque membre seront consignées dans le suivi GitHub.
+- session 2 : validation des maquettes ;
+- session 3 : exploration des données ;
+- session 4 : nettoyage et jointure des sources ;
+- session 5 : développement et intégration ;
+- session 6 : tests, corrections et préparation de la démonstration.
 
 ## 10. Esquisses et maquettes finales
 
