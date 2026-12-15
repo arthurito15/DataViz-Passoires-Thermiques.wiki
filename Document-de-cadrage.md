@@ -38,8 +38,8 @@ intéressés. Aucune compétence statistique n'est supposée : les notions de cl
 **Trois tâches principales**
 
 1. **Repérer les territoires les plus concernés:** Identifier, pour un département choisi, les communes où la part de diagnostics F et G est la plus élevée (par exemple les dix premières) et les comparer à la moyenne départementale. 
-2. **Comparer précarité énergétique et situation socio-économique & climatique : ** Déterminer si les communes à forte pauvreté ont une part de F et G plus élevée que les autres, et si la réponse diffère entre communes de climat rude et de climat doux.
-3. **Explorer et situer : ** Pour une commune choisie, lire la part de diagnostics G, F et E concernés par chaque échéance, la part de ménages locataires, et la situer par rapport à des communes de profil proche (pauvreté et climat comparables).
+2. **Comparer précarité énergétique et situation socio-économique & climatique :** Déterminer si les communes à forte pauvreté ont une part de F et G plus élevée que les autres, et si la réponse diffère entre communes de climat rude et de climat doux.
+3. **Explorer et situer :** Pour une commune choisie, lire la part de diagnostics G, F et E concernés par chaque échéance, la part de ménages locataires, et la situer par rapport à des communes de profil proche (pauvreté et climat comparables).
 
 ## 4. Périmètre fonctionnel et visualisations
 
@@ -130,15 +130,15 @@ Résultats affichés :
 Les calculs devront être cohérents avec les effectifs de départ, empêcher les valeurs négatives et afficher les hypothèses appliquées.
 
 ## 5. Sources de données choisies
-**Périmètre : ** France métropolitaine. L'analyse principale porte sur les
+**Périmètre :** France métropolitaine. L'analyse principale porte sur les
 communes de 2 000 habitants et plus, seules couvertes par la répartition
 complète A à G.
-### 5.1 Données DPE de l'ADEME
+### 5.1 Données DPE par commune,  répartition A à G (Terralyse, millésime 2026)
 
 **Source principale :** [DPE Logements existants depuis juillet 2021 — ADEME](https://data.ademe.fr/datasets/meg-83tjwtg8dyz4vv7h1dqe)  
 **API et présentation :** [API DPE logements — data.gouv.fr](https://www.data.gouv.fr/dataservices/api-dpe-logements)
 
-Intérêt :
+Intérêt : 
 - étiquette énergie A à G ;
 - classe GES ;
 - caractéristiques du logement et du diagnostic ;
