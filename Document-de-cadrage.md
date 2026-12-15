@@ -1,10 +1,9 @@
-# Document de cadrage — THERMO-DATA
 
 ## Cartographie et analyse de la précarité énergétique en France
 
 **Projet de DataViz — Master 2, Université Claude Bernard Lyon 1**  
 **Version :** 1.0 — décembre 2026  
-**Équipe :15 
+**Équipe :** à compléter  
 **Dépôt GitHub :** https://github.com/arthurito15/DataViz-Passoires-Thermiques  
 **Démonstrateur de référence :** https://lifehabitschanger.github.io/
 
@@ -16,294 +15,355 @@ THERMO-DATA est une application web de visualisation interactive consacrée à l
 
 L'application combinera une carte interactive, des graphiques comparatifs, des filtres territoriaux et un simulateur « what-if ». Ce dernier permettra à l'utilisateur de modifier des hypothèses de rénovation et d'observer immédiatement leur effet théorique sur la composition du parc diagnostiqué. Le simulateur sera pédagogique : il ne constituera ni une prédiction immobilière, ni une estimation officielle des rénovations nécessaires.
 
-Le projet s'appuiera principalement sur les données ouvertes des diagnostics de performance énergétique (ADEME), les indicateurs territoriaux de revenus et de pauvreté de l'INSEE, les donnees méteo des cinq dernieres années de l'API Open-Metéo  et des référentiels géographiques permettant de représenter les communes. La réalisation des visualisations sera effectuée avec **D3.js v7**, conformément aux consignes du cours.
+Le projet s'appuiera principalement sur les données ouvertes des diagnostics de performance énergétique (ADEME), les indicateurs territoriaux de revenus et de pauvreté de l'INSEE et des référentiels géographiques permettant de représenter les communes. La réalisation des visualisations sera effectuée avec **D3.js v7**, conformément aux consignes du cours.
 
 ## 2. Problématique et besoin
 
-Les logements classés F et G au diagnostic de performance énergétique (DPE), dits « passoires thermiques », sont progressivement exclus du marché locatif : les G depuis le 1er janvier 2025, les F à partir de 2028 et les E à partir de 2034 (France métropolitaine). Leur répartition sur le territoire n'est pas uniforme, et il est difficile de savoir si elle recoupe celle des ménages les plus modestes, pour qui les factures de chauffage pèsent davantage dans le budget et qui, lorsqu'ils sont propriétaires, ont le moins de moyens de rénover. Il est donc utile de comprendre où se concentrent les diagnostics les moins performants, et si ces territoires présentent aussi des revenus plus faibles ou des taux de pauvreté plus élevés. Or les données existent, mais elles sont publiées par différents organismes, à des échelles et selon des millésimes qui ne coïncident pas toujours, et les outils qui les affichent le font surtout sous forme de cartes thématiques ou sous accès restreint. THERMO-DATA répond au besoin de réunir ces informations dans une interface ouverte, lisible et interactive, qui permet à un acteur territorial, à un journaliste ou à un citoyen d'explorer les disparités, de comparer des communes et de situer leur exposition au calendrier réglementaire. Nous parlons de précarité énergétique « potentielle » : nos données ne mesurent pas le taux d'effort énergétique des ménages, et une relation observée entre indicateurs communaux ne dit rien sur la situation de chaque ménage (limite de l'analyse écologique).
+La performance énergétique des logements est un enjeu environnemental, économique et social. Les logements classés F ou G, souvent qualifiés de « passoires thermiques », peuvent être associés à des consommations énergétiques élevées et à des difficultés pour les ménages qui les occupent. Cependant, leur répartition n'est pas uniforme sur le territoire. Il est donc utile de comprendre où se concentrent les diagnostics les moins performants et d'examiner si ces territoires présentent également des niveaux de revenus plus faibles ou des taux de pauvreté plus élevés.
 
+Les données existent, mais elles sont publiées par différents organismes, à des échelles et selon des millésimes qui ne coïncident pas toujours. THERMO-DATA répond au besoin de réunir ces informations dans une interface lisible et interactive. La visualisation doit permettre à un citoyen, un étudiant, un journaliste ou un acteur territorial d'explorer les disparités, de comparer des communes et de mieux comprendre les enjeux associés au calendrier réglementaire.
 
 **Question centrale :**  
-1. Où se concentrent les communes dont le parc diagnostiqué compte la plus grande part de logements F et G ?
-2. Les communes les plus pauvres ont-elles une part de F et G plus élevée, et cette relation change-t-elle selon la rigueur climatique ?
-3. Quelles communes ont la plus grande part de diagnostics concernés par chaque échéance (G, F, E), en tenant compte du poids du parc locatif ? Les données étant agrégées par commune, nous ne désignons pas des logements individuels mais des parts de diagnostics.
+*Les communes présentant les niveaux de vie les plus faibles sont-elles également celles où la part des logements diagnostiqués classés F et G est la plus élevée, et quels territoires présentent les enjeux les plus importants au regard des échéances réglementaires ?*
 
+Cette question sera étudiée comme une question d'association statistique et de comparaison territoriale. Le projet ne cherchera pas à démontrer une causalité entre pauvreté et performance énergétique.
 
 ## 3. Public cible et tâches proposées
 
-**Public principal**: Les élus locaux et chargés de mission en collectivité, qui doivent situer leur territoire par rapport aux autres pour orienter une politique de rénovation (aides, repérage, communication).
-**Public secondaire**: journalistes de données et citoyens
-intéressés. Aucune compétence statistique n'est supposée : les notions de classe DPE, de taux de pauvreté et de DJU sont expliquées dans l'interface.
+### Public principal
 
-**Trois tâches principales**
+- **Citoyens et locataires :** comprendre la situation énergétique de leur territoire.
+- **Collectivités et acteurs locaux :** repérer les communes qui cumulent plusieurs indicateurs défavorables.
+- **Journalistes, associations et étudiants :** explorer et communiquer des données territoriales.
+- **Étudiants et enseignants :** observer un cas concret de croisement de données ouvertes et de visualisation interactive.
 
-1. **Repérer les territoires les plus concernés:** Identifier, pour un département choisi, les communes où la part de diagnostics F et G est la plus élevée (par exemple les dix premières) et les comparer à la moyenne départementale. 
-2. **Comparer précarité énergétique et situation socio-économique & climatique :** Déterminer si les communes à forte pauvreté ont une part de F et G plus élevée que les autres, et si la réponse diffère entre communes de climat rude et de climat doux.
-3. **Explorer et situer :** Pour une commune choisie, lire la part de diagnostics G, F et E concernés par chaque échéance, la part de ménages locataires, et la situer par rapport à des communes de profil proche (pauvreté et climat comparables).
+### Trois tâches principales
 
-# 4. Travaux connexes et inspirations
+1. **Repérer les territoires les plus concernés.** L'utilisateur sélectionne une région ou un département, observe la carte des communes et identifie celles où la proportion de diagnostics F et G est élevée. Cette tâche est prioritaire car la dimension géographique constitue l'entrée principale de l'analyse.
+2. **Comparer précarité énergétique et situation socio-économique.** L'utilisateur examine le revenu médian et le taux de pauvreté en regard de la part de diagnostics F et G. Cette tâche permet d'explorer les éventuelles inégalités territoriales, sans confondre corrélation et causalité.
+3. **Explorer les échéances et tester des scénarios de rénovation.** L'utilisateur visualise les parts de diagnostics E, F et G concernées par les différentes échéances, puis modifie des hypothèses de rénovation dans un simulateur. Cette tâche transforme les constats en scénarios pédagogiques compréhensibles.
 
-Plusieurs outils existants ont été étudiés afin d'identifier leurs points forts et les possibilités d'amélioration.
+## 4. Périmètre fonctionnel et visualisations
 
-### 4.1 GÉODIP – Observatoire national de la précarité énergétique (ONPE)
+L'interface sera organisée en cinq vues liées entre elles. Une sélection territoriale effectuée dans une vue devra, dans la mesure du possible, mettre à jour les autres graphiques.
 
-Lien : [https://geodip.onpe.org](https://geodip.onpe.org)
+### 4.1 Vue d'ensemble — Tableau de bord national
 
-**Points forts :**
+Indicateurs envisagés :
+- nombre de diagnostics retenus dans le périmètre d'analyse ;
+- part des diagnostics classés F et G ;
+- part des diagnostics classés E, F et G ;
+- part des diagnostics classés A et B ;
+- nombre de communes disposant des indicateurs nécessaires.
 
-- Analyse de la précarité énergétique à plusieurs échelles territoriales.
-- Utilisation de plusieurs indicateurs socio-économiques et énergétiques.
-- Outil institutionnel de référence.
+Visualisations :
+- cartes KPI ;
+- histogramme de répartition des classes DPE A à G ;
+- comparaison régionale ou départementale ;
+- filtres par région, département et millésime lorsque les données le permettent.
 
-**Limites :**
+Les valeurs ne seront affichées qu'après contrôle et calcul à partir des fichiers effectivement retenus. Aucun chiffre ne sera prérempli à titre d'exemple comme s'il s'agissait d'un résultat observé.
 
-- Inscription nécessaire pour accéder à l'outil.
-- Accès gratuit soumis à certaines conditions.
+### 4.2 Cartographie — Où se trouvent les logements énergivores ?
 
-**Inspiration pour THERMO-DATA :** proposer une solution ouverte, accessible sans compte, permettant d'explorer les relations entre pauvreté, performance énergétique et conditions climatiques.
+Visualisation principale : carte choroplèthe des communes, colorées selon la part des diagnostics F et G.
 
-### 4.2 Carte Open Data – Performance énergétique des logements
+Interactions :
+- survol : nom de la commune et indicateurs essentiels ;
+- clic : sélection persistante et ouverture d'une fiche communale ;
+- filtres région et département ;
+- choix de l'indicateur cartographié : part F-G, part E-F-G, part A-B ou nombre de diagnostics, si disponible ;
+- légende explicite et traitement visuel des données manquantes.
 
-Lien : [https://www.data.gouv.fr/reuses/performance-energetique-des-logements-dpe-commune-par-commune](https://www.data.gouv.fr/reuses/performance-energetique-des-logements-dpe-commune-par-commune)
+La carte représentera les indicateurs agrégés par commune. Elle ne devra pas laisser croire qu'elle localise précisément chaque logement.
 
-**Points forts :**
+### 4.3 Analyse sociale — Revenus et précarité énergétique
 
-- Cartographie interactive des communes.
-- Superposition de plusieurs indicateurs : revenus, pauvreté, DPE et météo.
-- Fiches détaillées par commune.
+Visualisations :
+- nuage de points : revenu médian (axe horizontal) et part F-G (axe vertical) ;
+- taille des points : nombre de diagnostics, si l'indicateur est disponible et comparable ;
+- couleur : région ou classe de taux de pauvreté ;
+- droite de tendance descriptive, avec indication de la méthode utilisée ;
+- tableau des communes sélectionnées et possibilité de comparer plusieurs territoires.
 
-**Limites :**
+Analyses possibles :
+- coefficient de corrélation de Pearson ou de Spearman, selon la distribution et les hypothèses ;
+- comparaison par quartiles de revenu ;
+- repérage des communes situées simultanément dans les groupes de revenu faible et de part F-G élevée.
 
-- Peu de possibilités d'analyse statistique directe entre les variables.
-- Distinction limitée entre les classes énergétiques concernées par les échéances réglementaires.
+Les résultats devront rappeler que les données sont agrégées à l'échelle communale. Une relation observée entre deux indicateurs communaux ne permet pas de conclure qu'un ménage pauvre occupe nécessairement un logement classé F ou G. C'est une limite liée à l'analyse écologique.
 
-**Inspiration :** reprendre la lisibilité des cartes, des légendes et des fiches territoriales, tout en proposant des analyses statistiques plus approfondies.
+### 4.4 Réglementation — Échéances de location
 
-### 4.3 Observatoire DPE – Hello Watt
+La vue présentera les échéances nationales applicables aux logements loués à usage de résidence principale, en s'appuyant sur les pages officielles en vigueur au moment de la publication.
 
-Lien : [https://hellowatt.fr/renovation/diagnostic-performance-energetique/observatoire](https://hellowatt.fr/renovation/diagnostic-performance-energetique/observatoire)
+Repères à afficher :
+- depuis le 1er janvier 2025 : logements classés G ;
+- à partir du 1er janvier 2028 : logements classés F ;
+- à partir du 1er janvier 2034 : logements classés E.
 
-**Points forts :**
+Visualisations :
+- frise chronologique ;
+- barres empilées des classes DPE par territoire ;
+- indicateur de part des diagnostics E, F et G ;
+- comparaison entre communes, départements ou régions.
 
-- Consultation libre des informations relatives aux DPE.
-- Recherche et filtrage par étiquette énergétique.
+**Précaution d'interprétation :** la part E-F-G observée dans la base DPE ne représente pas automatiquement le nombre de logements effectivement interdits à la location. Le statut locatif, la validité du diagnostic, les règles applicables et les caractéristiques du logement doivent être pris en compte. Le projet parlera donc de « diagnostics correspondant aux classes visées par les échéances » ou de « parc diagnostiqué potentiellement concerné », et non d'un décompte officiel des logements interdits.
 
-**Limites :**
+### 4.5 Simulateur « What-if » — Scénarios de rénovation
 
-- Approche principalement centrée sur les logements individuels.
-- Absence d'analyse approfondie du lien entre revenus et performance énergétique.
+Le simulateur s'inspirera de l'approche interactive du projet pédagogique Life Habits Changer, présenté dans le support de cours. L'utilisateur pourra choisir une commune ou un territoire agrégé et modifier des hypothèses.
 
-### 4.4 Xplorer DPE
+Paramètres :
+- part des diagnostics F rénovés ;
+- part des diagnostics G rénovés ;
+- éventuellement part des diagnostics E rénovés ;
+- choix d'une hypothèse de reclassement après rénovation, si cette hypothèse est explicitement définie.
 
-Lien : [https://www.data.gouv.fr/reuses/xplorer-dpe](https://www.data.gouv.fr/reuses/xplorer-dpe)
+Résultats affichés :
+- situation initiale et situation simulée ;
+- effectifs théoriques par classe ;
+- nouvelle part F-G ;
+- différence en points de pourcentage ;
+- représentation avant/après.
 
-**Points forts :**
+**Hypothèse minimale du prototype :** lorsqu'un utilisateur indique qu'une fraction des diagnostics F ou G est rénovée, cette fraction est retirée du groupe F-G dans la simulation. Le projet ne prétendra pas déterminer la nouvelle classe DPE réelle de chaque logement. Si une hypothèse de reclassement (par exemple G vers D) est proposée, elle sera clairement identifiée comme un scénario choisi par l'utilisateur, et non comme un effet garanti des travaux.
 
-- Diversité des représentations graphiques.
-- Histogrammes, diagrammes de flux et cartes.
-- Exploration des caractéristiques énergétiques des logements.
+Les calculs devront être cohérents avec les effectifs de départ, empêcher les valeurs négatives et afficher les hypothèses appliquées.
 
-**Limites :**
+## 5. Sources de données choisies
 
-- Accès gratuit limité et fonctionnalités soumises à certaines restrictions.
+### 5.1 Données DPE de l'ADEME
 
-**Enseignement général :** THERMO-DATA ne cherchera pas simplement à reproduire les cartes existantes. Sa valeur ajoutée sera de mesurer et visualiser les relations entre pauvreté, performance énergétique, rigueur climatique et parc locatif, tout en permettant de comparer des communes de profils similaires.
+**Source principale :** [DPE Logements existants depuis juillet 2021 — ADEME](https://data.ademe.fr/datasets/meg-83tjwtg8dyz4vv7h1dqe)  
+**API et présentation :** [API DPE logements — data.gouv.fr](https://www.data.gouv.fr/dataservices/api-dpe-logements)
 
----
+Intérêt :
+- étiquette énergie A à G ;
+- classe GES ;
+- caractéristiques du logement et du diagnostic ;
+- possibilité d'étudier les diagnostics selon les caractéristiques disponibles.
 
-# 5. Périmètre fonctionnel et visualisations
+Limites :
+- un diagnostic n'est pas nécessairement un logement unique dans le temps ;
+- les logements sans diagnostic récent ne sont pas représentés ;
+- les diagnostics sont réalisés dans des contextes particuliers (vente, location, construction, etc.) ;
+- les champs disponibles et leur qualité doivent être vérifiés avant traitement ;
+- les données individuelles peuvent être volumineuses et nécessiter un prétraitement.
 
-L'application sera organisée autour de quatre visualisations principales et d'une vue secondaire de localisation. Les interactions permettront de relier les différentes représentations.
+Le périmètre principal envisagé est celui des logements existants diagnostiqués depuis le 1er juillet 2021. Les logements neufs ne seront ajoutés que si cela répond à une question clairement définie et si leur intégration est méthodologiquement cohérente.
 
-### 5.1 Vue principale – Nuage de points : pauvreté et performance énergétique
+### 5.2 DPE agrégés par commune
 
-**Objectif :** analyser la relation entre le taux de pauvreté communal et la part de logements diagnostiqués F et G.
+**Source complémentaire :** [Performance énergétique du parc de logements par commune — millésime 2026](https://www.data.gouv.fr/datasets/performance-energetique-du-parc-de-logements-par-commune-dpe-millesime-2026)
 
-**Représentation :**
+Intérêt :
+- répartition des diagnostics par classe A à G ;
+- part des diagnostics F et G ;
+- part des classes performantes ;
+- comparaison avec la moyenne départementale ;
+- format agrégé plus adapté à une première carte nationale.
 
-- Axe horizontal : taux de pauvreté.
-- Axe vertical : part des diagnostics F et G.
-- Taille des points : nombre de diagnostics DPE.
-- Couleur : classe de rigueur climatique (DJU).
-- Ligne verticale : taux de pauvreté national de référence.
+Limites :
+- couverture limitée aux communes présentes dans le fichier ;
+- nombre de diagnostics variable selon les communes ;
+- indicateurs issus de diagnostics, pas d'un recensement exhaustif de tous les logements ;
+- il faudra documenter le producteur, le millésime, la méthode d'agrégation et la date de téléchargement.
 
-**Interactions :**
+**Autre ressource utile :** [Agrégats DPE par commune, département et région — data.gouv.fr](https://www.data.gouv.fr/datasets/diagnostics-de-performance-energetique-dpe-des-logements-en-france-agregats-par-commune-departement-et-region-2026).
 
-- Survol d'un point pour afficher les informations de la commune.
-- Sélection d'une commune pour afficher sa fiche détaillée.
-- Filtrage par département et quintile de pauvreté.
-- Filtrage par classe de rigueur climatique.
-- Sélection par rectangle pour comparer plusieurs communes.
+Cette source pourra servir de solution de repli ou de comparaison, après vérification de sa méthode et de son millésime. Il ne faudra pas mélanger directement plusieurs agrégations sans vérifier qu'elles utilisent le même périmètre.
 
-Cette visualisation constitue le cœur analytique du projet, car elle permet d'observer les relations entre les variables et d'identifier les territoires atypiques.
+### 5.3 Revenus et pauvreté — INSEE Filosofi
 
-### 5.2 Heatmap – Pauvreté et rigueur climatique
+**Source :** [Indicateurs sur les revenus et la pauvreté au niveau local en 2023](https://www.insee.fr/fr/statistiques/8984752)
 
-**Objectif :** comprendre comment la part des logements F et G varie selon le niveau de pauvreté et les conditions climatiques.
+Indicateurs recherchés :
+- niveau de vie médian ;
+- taux de pauvreté ;
+- code géographique de la commune.
 
-**Représentation :**
+Intérêt : mettre en regard la situation socio-économique des communes et leurs indicateurs DPE.
 
-- Lignes : cinq quintiles de taux de pauvreté.
-- Colonnes : classes de rigueur climatique calculées à partir des DJU.
-- Couleur : part moyenne des diagnostics F et G.
+Limites :
+- les millésimes des revenus et des DPE peuvent différer ;
+- certains indicateurs ne sont pas diffusés pour toutes les communes, notamment en raison du secret statistique ;
+- la disponibilité des variables dépend de la taille de la population et des règles de diffusion ;
+- la documentation INSEE devra être consultée avant toute interprétation.
 
-**Interactions :**
+Le millésime 2023 est le dernier disponible dans la source identifiée lors du cadrage. L'INSEE signale des changements méthodologiques entre Filosofi et Filosofi 2 : les séries de millésimes différents ne devront donc pas être comparées sans précaution.
 
-- Survol pour afficher les valeurs et le nombre de communes.
-- Sélection d'une cellule pour identifier les communes concernées.
-- Comparaison entre les différents groupes de pauvreté et de climat.
+### 5.4 Référentiels géographiques
 
-Cette vue complète le nuage de points en facilitant la lecture des tendances générales.
+**Source envisagée :** [france-geojson — GitHub](https://github.com/gregoiredavid/france-geojson)
 
-### 5.3 Échéances réglementaires – Exposition potentielle
+Intérêt :
+- contours géographiques pour les cartes ;
+- association des formes géographiques avec les codes INSEE des communes.
 
-**Objectif :** identifier les territoires dont les logements diagnostiqués sont concernés par les différentes échéances réglementaires.
+Limites :
+- vérifier le millésime du découpage territorial ;
+- vérifier le format et la granularité des fichiers ;
+- s'assurer que les codes géographiques correspondent à ceux des données DPE et INSEE.
 
-Repères à présenter :
+### 5.5 Sources réglementaires
 
-- Depuis le 1er janvier 2025 : classe G.
-- À partir du 1er janvier 2028 : classe F.
-- À partir du 1er janvier 2034 : classe E.
+- [Service-Public — Diagnostic de performance énergétique](https://www.service-public.fr/particuliers/actualites/A14608)
+- [Service-Public — Logement à louer décent](https://www.service-public.fr/particuliers/vosdroits/F35978)
 
-**Représentations :**
+Ces pages seront utilisées pour documenter les échéances et les précautions juridiques. Les règles devront être revérifiées à la date de publication finale.
 
-- Barres empilées présentant les parts G, F et E.
-- Comparaison par département ou quintile de pauvreté.
-- Affichage complémentaire de la part des ménages locataires.
+### 5.6 Stratégie de fusion
 
-Les indicateurs permettront de comparer les territoires et de mieux comprendre leur exposition potentielle aux échéances.
+La clé de jointure privilégiée sera le **code officiel géographique de la commune (code INSEE)**.
 
-> **Attention :** les données ne permettent pas d'identifier directement les logements effectivement interdits à la location. Le statut locatif n'étant pas croisé avec les étiquettes DPE, les résultats seront présentés comme des indicateurs d'exposition potentielle.
+Étapes :
+1. télécharger les données DPE agrégées et noter leur date, leur millésime et leur licence ;
+2. télécharger les indicateurs INSEE et leur documentation ;
+3. récupérer le référentiel géographique correspondant ;
+4. normaliser les codes commune (chaînes de caractères, zéros initiaux conservés) ;
+5. vérifier les doublons, les valeurs manquantes et les communes non appariées ;
+6. effectuer une jointure contrôlée sur le code INSEE ;
+7. produire un fichier agrégé final documenté pour la visualisation ;
+8. comparer les totaux et proportions avant et après fusion.
 
-### 5.4 Fiche communale – Profil territorial
+Les codes INSEE doivent être conservés comme chaînes de caractères. Les noms de communes seuls ne constituent pas une clé de jointure fiable.
 
-**Objectif :** permettre à l'utilisateur d'obtenir une synthèse des caractéristiques d'une commune.
+### Plan de secours
 
-Informations affichées :
+Si l'API ou les fichiers DPE détaillés sont trop volumineux, instables ou difficiles à traiter dans le temps imparti, le projet utilisera en priorité le fichier DPE déjà agrégé par commune. Si la jointure avec Filosofi 2023 présente trop de valeurs manquantes ou des incompatibilités géographiques, une analyse DPE seule sera conservée pour la carte nationale, tandis que l'analyse sociale sera limitée aux communes correctement appariées. Le périmètre réduit sera indiqué dans l'interface et dans le rapport.
 
-- Nom et code INSEE.
-- Nombre de diagnostics disponibles.
-- Répartition des classes DPE.
-- Part des diagnostics F et G.
-- Taux de pauvreté et niveau de vie médian.
-- Degrés-jours unifiés (DJU).
-- Part des ménages locataires.
+## 6. Travaux importants et inspirations
 
-La fiche présentera également une sélection de communes présentant des profils similaires en matière de pauvreté et de rigueur climatique.
+### 6.1 Life Habits Changer — Simulation interactive
 
-### 5.5 Vue secondaire – Cartographie territoriale
+Lien : https://lifehabitschanger.github.io/
 
-Une carte de France permettra de localiser les communes sélectionnées et de visualiser la distribution territoriale des indicateurs.
+Intérêt :
+- interface avec paramètres modifiables ;
+- comparaison de profils ;
+- graphiques mis à jour en fonction des choix ;
+- logique de simulation « what-if ».
 
-Elle pourra notamment afficher :
+Apport pour THERMO-DATA : reprendre le principe d'une interface où l'utilisateur modifie des hypothèses et voit les conséquences sur les indicateurs. Le domaine sera adapté au logement et à la rénovation énergétique.
 
-- La part des diagnostics F et G.
-- Les niveaux de pauvreté.
-- Les classes de rigueur climatique.
+Amélioration envisagée : relier les paramètres à un territoire sélectionné et afficher clairement les hypothèses, les limites et les valeurs de départ.
 
-La carte restera secondaire, car une représentation géographique classique peut donner une importance visuelle excessive aux grandes communes rurales, alors que les communes densément peuplées peuvent concentrer davantage de logements.
+### 6.2 Observatoire du DPE par département et commune
 
-### 5.6 Extension facultative – Simulateur What-if
+Lien : https://www.data.gouv.fr/reuses/observatoire-du-dpe-par-departement-et-par-commune
 
-Si le temps le permet, un simulateur permettra de tester des scénarios simplifiés de rénovation énergétique.
+Intérêt :
+- exploration à plusieurs échelles géographiques ;
+- présentation de données DPE agrégées ;
+- comparaison entre communes et départements.
 
-Exemple : simuler la rénovation de 20 % des diagnostics classés G dans une commune.
+Apport pour THERMO-DATA : s'inspirer de la navigation territoriale et des indicateurs synthétiques.
 
-L'utilisateur pourra modifier la proportion de logements concernés et observer l'évolution théorique de la part des diagnostics F et G.
+Amélioration envisagée : ajouter une dimension socio-économique, une analyse croisée des revenus et un simulateur de scénarios.
 
-Cette simulation sera pédagogique : elle ne prétendra pas prédire la nouvelle classe énergétique réelle des logements après travaux.
+### 6.3 Performance énergétique des logements, commune par commune
 
----
+Lien : https://www.data.gouv.fr/reuses/performance-energetique-des-logements-dpe-commune-par-commune
 
-# 6. Approche méthodologique et conception technique
+Intérêt :
+- carte interactive des communes ;
+- part des passoires F et G ;
+- consultation des indicateurs à l'échelle communale.
 
-### 6.1 Préparation et traitement des données
+Apport pour THERMO-DATA : s'inspirer de la carte, de la fiche commune et des indicateurs cartographiés.
 
-Le traitement sera réalisé principalement avec Python et Pandas.
+Amélioration envisagée : enrichir la lecture territoriale par les revenus, le taux de pauvreté et les échéances réglementaires.
 
-Les étapes seront les suivantes :
+### 6.4 Références techniques
 
-1. Téléchargement et inspection des différentes sources.
-2. Sélection des variables nécessaires.
-3. Nettoyage et harmonisation des données.
-4. Normalisation des codes INSEE.
-5. Calcul des DJU à partir des données météorologiques Open-Meteo.
-6. Fusion des sources DPE, INSEE, logement et météo.
-7. Vérification des doublons, valeurs manquantes et taux d'appariement.
-8. Exportation des données finales en CSV ou JSON.
+- [D3.js](https://github.com/d3/d3) : bibliothèque principale de visualisation.
+- [D3-geo](https://github.com/d3/d3-geo) : projections cartographiques et géométries.
+- [TopoJSON](https://github.com/topojson/topojson) : représentation compacte des frontières géographiques.
+- [France GeoJSON](https://github.com/gregoiredavid/france-geojson) : contours administratifs français.
 
-Les communes sans données disponibles resteront identifiées comme telles. Aucune valeur manquante ne sera automatiquement remplacée par zéro.
+Ces références techniques ne sont pas des études sur la précarité énergétique ; elles sont retenues pour leur utilité dans la conception et le développement des visualisations.
 
-### 6.2 Indicateurs principaux
+## 7. Approche méthodologique et traitement des données
 
-| Indicateur           | Définition                                          |
-| -------------------- | --------------------------------------------------- |
-| Part F-G             | Diagnostics F et G / diagnostics exploitables       |
-| Part E-F-G           | Diagnostics E, F et G / diagnostics exploitables    |
-| Taux de pauvreté     | Part de la population sous le seuil de pauvreté     |
-| Niveau de vie médian | Indicateur communal INSEE                           |
-| DJU                  | Indicateur de rigueur hivernale                     |
-| Part des locataires  | Ménages locataires parmi les résidences principales |
+### 7.1 Préparation
 
-Les analyses statistiques pourront inclure :
+- inspection des fichiers et de leurs dictionnaires ;
+- sélection des champs utiles ;
+- contrôle des types et formats ;
+- suppression ou traitement documenté des diagnostics annulés ou remplacés lorsque le champ le permet ;
+- vérification des classes DPE ;
+- traitement des valeurs manquantes ;
+- agrégation par code commune si nécessaire ;
+- contrôle des doublons et de la cohérence des effectifs.
 
-- Corrélation de Pearson ou Spearman.
-- Comparaison par quintiles de pauvreté.
-- Comparaison selon les classes de rigueur climatique.
-- Identification des communes atypiques.
+### 7.2 Indicateurs
 
-Les résultats seront interprétés comme des relations statistiques entre indicateurs communaux, sans conclusion causale sur la situation individuelle des ménages.
+Indicateurs principaux :
+- **Nombre de diagnostics valides** : nombre d'enregistrements retenus dans le périmètre défini.
+- **Part F-G** : (nombre de diagnostics F + nombre de diagnostics G) / nombre de diagnostics dont l'étiquette est exploitable × 100.
+- **Part E-F-G** : (nombre de diagnostics E + F + G) / nombre de diagnostics dont l'étiquette est exploitable × 100.
+- **Part A-B** : (nombre de diagnostics A + nombre de diagnostics B) / nombre de diagnostics dont l'étiquette est exploitable × 100.
+- **Niveau de vie médian** : indicateur INSEE au niveau communal.
+- **Taux de pauvreté** : indicateur INSEE au niveau communal, selon la définition et le seuil documentés par l'INSEE.
 
-### 6.3 Technologies utilisées
+Les dénominateurs devront être explicités. Une valeur manquante ne sera jamais transformée automatiquement en zéro.
 
-| Technologie        | Utilisation                      |
-| ------------------ | -------------------------------- |
-| HTML5 / CSS3       | Structure et interface           |
-| JavaScript         | Interactions                     |
-| D3.js v7           | Visualisations et graphiques     |
-| Python / Pandas    | Préparation et traitement        |
-| Open-Meteo API     | Données météorologiques          |
-| GeoJSON / TopoJSON | Données géographiques            |
-| GitHub             | Gestion du code et documentation |
-| GitHub Pages       | Publication de l'application     |
+### 7.3 Analyse statistique
 
-Les visualisations seront développées avec D3.js v7, conformément aux exigences du projet.
+- statistiques descriptives ;
+- distributions et comparaisons par région/département ;
+- corrélation de Spearman et/ou Pearson selon les propriétés des données ;
+- comparaison par groupes de niveaux de vie ;
+- identification de valeurs atypiques à vérifier.
 
-### 6.4 Organisation du dépôt GitHub
+Les résultats seront accompagnés du nombre de communes incluses et de la couverture des données. Les communes sans indicateur INSEE ou avec trop peu de diagnostics ne seront pas silencieusement exclues : leur absence sera documentée.
 
-Structure envisagée :
+## 8. Conception technique
 
-```
+### Technologies
+
+- **HTML5 / CSS3** : structure et mise en page ;
+- **JavaScript** : interactions et logique applicative ;
+- **D3.js v7** : graphiques, échelles, axes, interactions et cartes ;
+- **TopoJSON / GeoJSON** : données géographiques ;
+- **Python (pandas)** : exploration, nettoyage, agrégation et préparation des données en amont ;
+- **Git et GitHub** : versionnement, issues, suivi et documentation ;
+- **GitHub Pages** : publication de la démonstration.
+
+Conformément au support de cours, les visualisations seront développées en D3.js v7. Aucun outil de visualisation de substitution tel que Tableau ne sera utilisé pour produire les graphiques du projet.
+
+### Architecture de fichiers envisagée
+
+```text
 DataViz-Passoires-Thermiques/
-│
 ├── index.html
 ├── README.md
-│
 ├── css/
-│   └── style.css
-│
+│   ├── style.css
+│   └── responsive.css
 ├── js/
 │   ├── main.js
 │   ├── data-loader.js
-│   ├── scatterplot.js
-│   ├── heatmap.js
-│   ├── regulation.js
-│   ├── commune.js
+│   ├── filters.js
 │   ├── map.js
+│   ├── overview.js
+│   ├── social-analysis.js
+│   ├── regulation.js
 │   └── simulator.js
-│
 ├── data/
 │   ├── processed/
+│   │   ├── dpe_communes.csv
+│   │   ├── filosofi_communes.csv
+│   │   └── dpe_social_joined.csv
 │   └── geo/
-│
+│       └── communes.geojson
 ├── notebooks/
 │   └── data_preparation.ipynb
-│
 ├── docs/
 │   ├── cadrage.md
 │   ├── methodology.md
 │   └── sources.md
-│
 └── avancement/
     ├── etape-01-cadrage.md
     ├── etape-02-donnees.md
@@ -311,147 +371,131 @@ DataViz-Passoires-Thermiques/
     └── etape-04-implementation.md
 ```
 
-Les données volumineuses seront prétraitées afin de limiter le poids des fichiers nécessaires au fonctionnement de l'application.
+Les fichiers volumineux ou soumis à des contraintes de diffusion ne seront pas nécessairement versionnés dans Git. Le dépôt contiendra les scripts de préparation, les dictionnaires, les sources et, si possible, des fichiers agrégés légers nécessaires à la démonstration.
 
----
+### Principes d'interface
 
-# 7. Organisation du groupe
+- interface en français ;
+- navigation simple entre les cinq vues ;
+- palette cohérente avec les classes DPE ;
+- légendes et unités toujours visibles ;
+- infobulles compréhensibles ;
+- filtres synchronisés ;
+- affichage des sources et de la date des données ;
+- adaptation aux écrans d'ordinateur et de tablette ;
+- message explicite lorsqu'une donnée est indisponible.
 
-### 7.1 Communication et suivi
+## 9. Organisation du groupe
 
-- GitHub : gestion du code et documentation.
-- GitHub Issues : répartition des tâches et suivi des problèmes.
-- GitHub Projects : suivi de l'avancement.
-- WhatsApp ou autre outil à confirmer : échanges rapides.
-- Réunion hebdomadaire : synchronisation et validation des avancées.
+### Communication et suivi
 
-### 7.2 Répartition des responsabilités
+- dépôt GitHub comme espace central du code et du suivi ;
+- GitHub Issues pour les tâches, anomalies et questions ;
+- GitHub Projects pour visualiser l'avancement ;
+- échanges rapides via [outil à confirmer : WhatsApp, Discord, Slack ou email] ;
+- réunions de synchronisation [fréquence à définir].
 
-Les responsabilités seront partagées entre les membres. Chaque participant contribuera également à la conception et au développement des visualisations.
+### Répartition des rôles
 
-| Domaine                   | Responsabilités                              |
-| ------------------------- | -------------------------------------------- |
-| Coordination              | Organisation, planning et suivi              |
-| Préparation des données   | Nettoyage, fusion et calcul des DJU          |
-| Développement D3.js       | Nuage de points, heatmap et graphiques       |
-| Interface et cartographie | Design, interactions et fiche communale      |
-| Documentation             | Sources, méthodologie et cahier d'avancement |
+Les rôles sont indicatifs et chaque membre devra contribuer à la conception et au code des visualisations.
 
-Les noms des responsables principaux et suppléants seront complétés collectivement.
+| Rôle | Responsabilités | Membre |
+|---|---|---|
+| Coordination et documentation | planning, cadrage, suivi, cohérence globale | À compléter |
+| Données et qualité | collecte, nettoyage, jointures, indicateurs | À compléter |
+| Cartographie et D3.js | carte, projections, interactions géographiques | À compléter |
+| Graphiques et simulateur | graphiques sociaux, réglementation, What-if | À compléter |
 
-Les contributions de chacun seront suivies dans GitHub.
+### Sessions de travail
 
----
+À compléter collectivement :
+- session 1 : validation du cadrage et des sources ;
+- session 2 : exploration, nettoyage et jointure ;
+- session 3 : validation des maquettes ;
+- session 4 : développement et intégration ;
+- session 5 : tests, corrections et préparation de la démonstration.
 
-# 8. Esquisses et maquettes
+Les dates et la participation de chaque membre seront consignées dans le suivi GitHub.
 
-La conception suivra la méthode des cinq Design Sheets, avec des esquisses dessinées à la main puis intégrées au Wiki GitHub.
+## 10. Esquisses et maquettes finales
 
-Les cinq étapes seront :
+Les premières maquettes devront représenter :
 
-1. **Brainstorming :** exploration des différentes représentations possibles (carte, nuage de points, heatmap, barres empilées, etc.).
-2. **Layouts :** comparaison de plusieurs organisations de l'interface et choix de la disposition finale.
-3. **Focus et zoom :** passage de l'analyse nationale à la sélection d'un département puis d'une commune.
-4. **Interactions :** définition des filtres, infobulles, sélections et interactions entre les vues.
-5. **Détail :** maquette finale annotée avec les légendes, unités, sources et informations complémentaires.
+1. **Vue générale :** titre, filtres géographiques, indicateurs clés, répartition DPE et comparaison régionale.
+2. **Carte :** carte de France, légende, filtres et fiche détaillée d'une commune.
+3. **Analyse sociale :** nuage de points revenu médian / part F-G, tendance et tableau comparatif.
+4. **Réglementation :** frise chronologique et distribution E-F-G.
+5. **Simulation :** panneau de paramètres à droite et graphique comparatif à gauche, dans l'esprit de la capture Life Habits Changer fournie comme référence.
 
-### Maquettes finales attendues
+Les maquettes finales seront ajoutées dans ce dépôt ou dans le wiki avec des captures et une courte explication des interactions.
 
-| Vue | Élément principal                       |
-| --- | --------------------------------------- |
-| A   | Nuage de points pauvreté / part F-G     |
-| B   | Heatmap pauvreté / rigueur climatique   |
-| C   | Graphiques des échéances réglementaires |
-| D   | Fiche communale et communes similaires  |
-| E   | Carte secondaire de localisation        |
+## 11. Risques, limites et précautions
 
-Le simulateur What-if sera ajouté uniquement si le développement des fonctionnalités principales est suffisamment avancé.
+| Risque | Conséquence | Réponse prévue |
+|---|---|---|
+| DPE non exhaustifs | Représentation partielle du parc | Parler de diagnostics/logements diagnostiqués et afficher la couverture |
+| Millésimes différents | Comparaison temporelle imparfaite | Afficher les millésimes et éviter les conclusions temporelles abusives |
+| Codes géographiques incompatibles | Échec de jointure | Normaliser et contrôler les codes INSEE |
+| Valeurs manquantes INSEE | Échantillon social réduit | Documenter les communes exclues et leurs raisons |
+| Volume de données élevé | Application lente | Prétraiter et agréger les données avant publication |
+| Interprétation causale abusive | Conclusion trompeuse | Présenter les résultats comme des associations territoriales |
+| Simulateur trop ambitieux | Résultats irréalistes | Limiter le prototype à des hypothèses simples et explicites |
+| Évolution de la réglementation | Informations obsolètes | Vérifier les sources officielles avant le rendu |
 
----
+## 12. Livrables attendus
 
-# 9. Limites et précautions méthodologiques
+- document de cadrage publié dans le wiki GitHub ;
+- cahier d'avancement mis à jour à chaque étape ;
+- inventaire des sources et dictionnaire des données ;
+- scripts ou notebooks de préparation ;
+- jeu de données agrégé et documenté ;
+- maquettes des cinq vues ;
+- application web interactive développée avec D3.js v7 ;
+- démonstration publiée sur GitHub Pages ;
+- présentation orale et démonstration du fonctionnement ;
+- bilan des limites et pistes d'amélioration.
 
-| Limite                                      | Mesure prévue                                                |
-| ------------------------------------------- | ------------------------------------------------------------ |
-| DPE non exhaustifs                          | Préciser que l'analyse porte sur les logements diagnostiqués |
-| Millésimes différents                       | Afficher les périodes de référence                           |
-| Valeurs INSEE manquantes                    | Documenter les communes non couvertes                        |
-| Petits effectifs DPE                        | Définir un seuil minimal et signaler les résultats instables |
-| DJU issus de réanalyses                     | Documenter la méthode et les limites d'Open-Meteo            |
-| Relation statistique non causale            | Éviter les conclusions individuelles ou causales             |
-| Données locatives non croisées avec les DPE | Parler d'exposition potentielle                              |
-| Données météo et DPE liées au climat        | Discuter du possible lien mécanique entre les variables      |
-
-Une attention particulière sera accordée à l'interprétation des DJU : ils représentent la rigueur hivernale récente sur cinq saisons et ne doivent pas être confondus avec une mesure complète du climat à long terme.
-
----
-
-# 10. Livrables et critères de réussite
-
-### 10.1 Livrables
-
-- Document de cadrage publié sur le Wiki GitHub.
-- Cahier d'avancement régulièrement mis à jour.
-- Scripts de collecte et de préparation des données.
-- Jeu de données final documenté.
-- Maquettes des visualisations.
-- Application interactive développée avec D3.js v7.
-- README expliquant l'installation et l'utilisation.
-- Démonstration publiée sur GitHub Pages.
-- Présentation finale du projet.
-
-### 10.2 Critères de réussite
+## 13. Critères de réussite
 
 Le projet sera considéré comme réussi si :
 
-1. Les sources de données sont accessibles et documentées.
-2. La fusion des données par code INSEE est fiable et reproductible.
-3. Les DJU sont calculés et intégrés correctement.
-4. Les visualisations permettent de comparer les communes.
-5. Les relations entre pauvreté, DPE et météo sont clairement présentées.
-6. Les échéances réglementaires sont correctement expliquées.
-7. Les interactions entre les vues fonctionnent.
-8. L'application est accessible en ligne et utilisable sans inscription.
+1. les sources et les transformations sont documentées et reproductibles ;
+2. la jointure DPE / INSEE est contrôlée et justifiée ;
+3. la carte permet d'identifier et de comparer les territoires ;
+4. les graphiques répondent clairement aux questions de départ ;
+5. les interactions sont cohérentes entre les vues ;
+6. le simulateur met à jour ses résultats sans incohérence ;
+7. les limites méthodologiques sont visibles ;
+8. l'application est accessible en ligne et fonctionne sans outil de visualisation autre que D3.js pour les graphiques.
+
+## 14. Conclusion
+
+THERMO-DATA ambitionne de rendre compréhensible un enjeu complexe en reliant trois dimensions : la performance énergétique des logements diagnostiqués, la situation socio-économique des territoires et les échéances réglementaires. La carte permettra de localiser les disparités, l'analyse statistique d'explorer les associations entre revenus et DPE, et le simulateur de tester des scénarios pédagogiques.
+
+La valeur ajoutée du projet ne résidera pas uniquement dans la quantité de données affichées, mais dans la cohérence des interactions, la transparence des méthodes et la capacité de l'utilisateur à passer d'une vue nationale à une analyse territoriale puis à une simulation.
 
 ---
 
-# 11. Conclusion
+## Références et liens utiles
 
-THERMO-DATA vise à proposer un outil interactif permettant de mieux comprendre les disparités territoriales liées à la performance énergétique des logements diagnostiqués.
+### Données
+- ADEME — DPE logements existants : https://data.ademe.fr/datasets/meg-83tjwtg8dyz4vv7h1dqe
+- API DPE logements : https://www.data.gouv.fr/dataservices/api-dpe-logements
+- DPE agrégé par commune, millésime 2026 : https://www.data.gouv.fr/datasets/performance-energetique-du-parc-de-logements-par-commune-dpe-millesime-2026
+- Agrégats DPE multi-échelles : https://www.data.gouv.fr/datasets/diagnostics-de-performance-energetique-dpe-des-logements-en-france-agregats-par-commune-departement-et-region-2026
+- INSEE Filosofi 2023 : https://www.insee.fr/fr/statistiques/8984752
+- France GeoJSON : https://github.com/gregoiredavid/france-geojson
 
-En croisant les données DPE, les indicateurs socio-économiques de l'INSEE, les caractéristiques du parc locatif et les données météorologiques, le projet permettra d'explorer les liens possibles entre pauvreté, rigueur climatique et présence de passoires thermiques.
+### Inspirations
+- Life Habits Changer : https://lifehabitschanger.github.io/
+- Observatoire du DPE : https://www.data.gouv.fr/reuses/observatoire-du-dpe-par-departement-et-par-commune
+- Performance énergétique commune par commune : https://www.data.gouv.fr/reuses/performance-energetique-des-logements-dpe-commune-par-commune
+- D3.js : https://github.com/d3/d3
+- D3-geo : https://github.com/d3/d3-geo
+- TopoJSON : https://github.com/topojson/topojson
 
-Sa principale valeur ajoutée sera de dépasser la simple consultation cartographique en proposant une véritable analyse exploratoire : comparaison statistique, identification de communes atypiques, analyse des échéances réglementaires et consultation de profils territoriaux similaires.
+### Réglementation
+- Service-Public — DPE : https://www.service-public.fr/particuliers/actualites/A14608
+- Service-Public — Logement décent : https://www.service-public.fr/particuliers/vosdroits/F35978
 
-L'objectif final est de rendre ces informations accessibles aux collectivités, aux journalistes et aux citoyens, afin de faciliter la compréhension des enjeux territoriaux de la rénovation énergétique.
-
----
-
-## Références principales
-
-**Données :**
-
-- DPE communal 2026 : [https://www.data.gouv.fr/datasets/performance-energetique-du-parc-de-logements-par-commune-dpe-millesime-2026](https://www.data.gouv.fr/datasets/performance-energetique-du-parc-de-logements-par-commune-dpe-millesime-2026)
-- DPE agrégé : [https://www.data.gouv.fr/datasets/diagnostics-de-performance-energetique-dpe-des-logements-en-france-agregats-par-commune-departement-et-region-2026](https://www.data.gouv.fr/datasets/diagnostics-de-performance-energetique-dpe-des-logements-en-france-agregats-par-commune-departement-et-region-2026)
-- INSEE Filosofi 2023 : [https://www.insee.fr/fr/statistiques/8984752](https://www.insee.fr/fr/statistiques/8984752)
-- INSEE Recensement 2023 : [https://www.insee.fr/fr/statistiques/8997194](https://www.insee.fr/fr/statistiques/8997194)
-- Open-Meteo : [https://open-meteo.com](https://open-meteo.com)
-- DJU – SDES : [https://www.statistiques.developpement-durable.gouv.fr/indice-de-rigueur-degres-jours-unifies-aux-niveaux-national-regional-et-departemental](https://www.statistiques.developpement-durable.gouv.fr/indice-de-rigueur-degres-jours-unifies-aux-niveaux-national-regional-et-departemental)
-- France GeoJSON : [https://github.com/gregoiredavid/france-geojson](https://github.com/gregoiredavid/france-geojson)
-
-**Inspirations :**
-
-- GÉODIP : [https://geodip.onpe.org](https://geodip.onpe.org)
-- Carte Open Data : [https://carte-open-data.fr](https://carte-open-data.fr)
-- Hello Watt : [https://hellowatt.fr/renovation/diagnostic-performance-energetique/observatoire](https://hellowatt.fr/renovation/diagnostic-performance-energetique/observatoire)
-- Xplorer DPE : [https://www.data.gouv.fr/reuses/xplorer-dpe](https://www.data.gouv.fr/reuses/xplorer-dpe)
-
-**Outils techniques :**
-
-- D3.js : [https://github.com/d3/d3](https://github.com/d3/d3)
-- D3-geo : [https://github.com/d3/d3-geo](https://github.com/d3/d3-geo)
-- TopoJSON : [https://github.com/topojson/topojson](https://github.com/topojson/topojson)
-
-**Dépôt du projet :** [https://github.com/arthurito15/DataViz-Passoires-Thermiques](https://github.com/arthurito15/DataViz-Passoires-Thermiques)
-
-*Document de cadrage – THERMO-DATA – Master 2, Université Claude Bernard Lyon 1 – Décembre 2026.*
+*Document de travail : les choix de périmètre, les millésimes, les variables effectivement disponibles et les membres responsables devront être confirmés après inspection des fichiers sources et validation collective.*
