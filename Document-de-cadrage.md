@@ -35,11 +35,13 @@ Les logements classés F et G au diagnostic de performance énergétique (DPE), 
 **Public secondaire**: journalistes de données et citoyens
 intéressés. Aucune compétence statistique n'est supposée : les notions de classe DPE, de taux de pauvreté et de DJU sont expliquées dans l'interface.
 
+**Définition de la pauvreté:** Nous utilisons le taux de pauvreté communal de l'INSEE (Filosofi), c'est-à-dire la part des habitants dont le niveau de vie est inférieur à 60 % du niveau de vie médian de la France métropolitaine. Pour classer les communes, nous combinons un seuil de référence (une commune est dite « à forte pauvreté » si son taux dépasse le taux national, valeur relevée dans Filosofi) et des quintiles du taux de pauvreté, qui montrent le gradient sans le réduire à deux groupes.**
+
 **Trois tâches principales**
 
 1. **Repérer les territoires les plus concernés:** Identifier, pour un département choisi, les communes où la part de diagnostics F et G est la plus élevée (par exemple les dix premières) et les comparer à la moyenne départementale. 
 2. **Comparer précarité énergétique et situation socio-économique & climatique :** Déterminer si les communes à forte pauvreté ont une part de F et G plus élevée que les autres, et si la réponse diffère entre communes de climat rude et de climat doux.
-3. **Explorer et situer :** Pour une commune choisie, lire la part de diagnostics G, F et E concernés par chaque échéance, la part de ménages locataires, et la situer par rapport à des communes de profil proche (pauvreté et climat comparables).
+3. **Situer et simuler :** Pour une commune choisie, lire la part de diagnostics G, F et E concernés par chaque échéance et la part de ménages locataires, puis la situer par rapport à des communes de profil proche (pauvreté et climat comparables). L'utilisateur teste ensuite un scénario de rénovation en indiquant la part de diagnostics F et G rénovés, afin d'estimer l'effort nécessaire pour atteindre un objectif, par exemple passer sous la moyenne départementale de part F-G.
 
 ## 4. Périmètre fonctionnel et visualisations
 
@@ -78,15 +80,15 @@ La carte représentera les indicateurs agrégés par commune. Elle ne devra pas 
 ### 4.3 Analyse sociale — Revenus et précarité énergétique
 
 Visualisations :
-- nuage de points : revenu médian (axe horizontal) et part F-G (axe vertical) ;
+- nuage de points : taux de pauvreté (axe horizontal) et part F-G (axe vertical) ;
 - taille des points : nombre de diagnostics, si l'indicateur est disponible et comparable ;
-- couleur : région ou classe de taux de pauvreté ;
+- couleur : classe de rigueur climatique (doux, moyen, rude), avec filtre par classe ;
 - droite de tendance descriptive, avec indication de la méthode utilisée ;
 - tableau des communes sélectionnées et possibilité de comparer plusieurs territoires.
 
 Analyses possibles :
 - coefficient de corrélation de Pearson ou de Spearman, selon la distribution et les hypothèses ;
-- comparaison par quartiles de revenu ;
+- comparaison par quintiles de pauvreté ;
 - repérage des communes situées simultanément dans les groupes de revenu faible et de part F-G élevée.
 
 Les résultats devront rappeler que les données sont agrégées à l'échelle communale. Une relation observée entre deux indicateurs communaux ne permet pas de conclure qu'un ménage pauvre occupe nécessairement un logement classé F ou G. C'est une limite liée à l'analyse écologique.
@@ -125,7 +127,7 @@ Résultats affichés :
 - différence en points de pourcentage ;
 - représentation avant/après.
 
-**Hypothèse minimale du prototype :** lorsqu'un utilisateur indique qu'une fraction des diagnostics F ou G est rénovée, cette fraction est retirée du groupe F-G dans la simulation. Le projet ne prétendra pas déterminer la nouvelle classe DPE réelle de chaque logement. Si une hypothèse de reclassement (par exemple G vers D) est proposée, elle sera clairement identifiée comme un scénario choisi par l'utilisateur, et non comme un effet garanti des travaux.
+**Hypothèse minimale du prototype :** lorsqu'un utilisateur indique qu'une fraction des diagnostics F ou G est rénovée, cette fraction est retirée du groupe F-G dans la simulation. Les diagnostics rénovés sont reclassés dans une classe choisie par l'utilisateur (par défaut D) ; l'effectif total de la commune reste inchangé..
 
 Les calculs devront être cohérents avec les effectifs de départ, empêcher les valeurs négatives et afficher les hypothèses appliquées.
 
@@ -175,7 +177,16 @@ Limites :
 - certains indicateurs ne sont pas diffusés pour toutes les communes, notamment en raison du secret statistique ;
 - la disponibilité des variables dépend de la taille de la population et des règles de diffusion ;
 
-### 5.4 Météo : degrés-jours unifiés (DJU) calculés à partir de l'API Open-Meteo
+### 5.4 Logement (INSEE, recensement 2023, base des principaux indicateurs)
+**Source principale :** (https://www.insee.fr/fr/statistiques/8997194)
+
+Intérêt : part de ménages locataires par commune, pour pondérer l'exposition à l'interdiction de location. 
+
+Limites : 
+- Ne croise pas statut d'occupation et étiquette DPE (exposition potentielle) 
+- Porte sur les résidences principales.
+
+### 5.5 Météo : degrés-jours unifiés (DJU) calculés à partir de l'API Open-Meteo
 
 **Source principale :** [Indice de rigueur - Degrés-jours unifiés aux niveaux national, régional et départemental (DJU départementaux du SDES)](https://www.statistiques.developpement-durable.gouv.fr/indice-de-rigueur-degres-jours-unifies-aux-niveaux-national-regional-et-departemental)
 [Open météo](https://open-meteo.com/)
@@ -186,17 +197,18 @@ Intérêt :
 Limites :
 - Données de réanalyse, moins fiables en montagne ; seuil de température et saison de chauffe à documenter ; 
 - cinq hivers mesurent une rigueur récente, pas un climat.
+
 **Référentiel géographique.** contours géographiques pour les cartes, association des formes géographiques avec les codes INSEE des communes.
 [France-geojson](https://github.com/gregoiredavid/france-geojson)
  
-### 5.5 Sources réglementaires
+### 5.6 Sources réglementaires
 
 - [Service-Public — Diagnostic de performance énergétique](https://www.service-public.fr/particuliers/actualites/A14608)
 - [Service-Public — Logement à louer décent](https://www.service-public.fr/particuliers/vosdroits/F35978)
 
 Ces pages seront utilisées pour documenter les échéances et les précautions juridiques. Les règles devront être revérifiées à la date de publication finale.
 
-### 5.6 Stratégie de fusion
+### 5.7 Stratégie de fusion
 
 La clé de jointure privilégiée sera le **code officiel géographique de la commune (code INSEE)**.
 
@@ -283,13 +295,37 @@ Ces références techniques sont retenues pour leur utilité dans la conception 
 
 ### 8.2 Indicateurs
 
-Indicateurs principaux :
-- **Nombre de diagnostics valides** : nombre d'enregistrements retenus dans le périmètre défini.
-- **Part F-G** : (nombre de diagnostics F + nombre de diagnostics G) / nombre de diagnostics dont l'étiquette est exploitable × 100.
-- **Part E-F-G** : (nombre de diagnostics E + F + G) / nombre de diagnostics dont l'étiquette est exploitable × 100.
-- **Part A-B** : (nombre de diagnostics A + nombre de diagnostics B) / nombre de diagnostics dont l'étiquette est exploitable × 100.
-- **Niveau de vie médian** : indicateur INSEE au niveau communal.
-- **Taux de pauvreté** : indicateur INSEE au niveau communal, selon la définition et le seuil documentés par l'INSEE.
+### 8.2 Indicateurs
+
+Tous les indicateurs sont calculés par commune, sur le périmètre décrit en section 5. Les dénominateurs sont explicités ; une valeur manquante n'est jamais transformée en zéro.
+
+**Indicateurs DPE (source 5.1)**
+- **Nombre de diagnostics (N)** : nombre de DPE retenus pour la commune. Il sert de taille de point et de filtre de fiabilité.
+- **Part de la classe X** (X de A à G) : nombre de diagnostics de classe X / nombre de diagnostics dont l'étiquette est exploitable × 100.
+- **Part F-G** = part F + part G. **Part E-F-G** = part E + part F + part G. **Part A-B** = part A + part B.
+- **Part de diagnostics concernés par une échéance** (exposition cumulative) :
+  - échéance 2025 : part G ;
+  - échéance 2028 : part F-G ;
+  - échéance 2034 : part E-F-G.
+
+**Indicateurs de pauvreté (source 5.3)**
+- **Taux de pauvreté** : part des habitants dont le niveau de vie est inférieur à 60 % du niveau de vie médian de la France métropolitaine (INSEE, Filosofi 2023).
+- **Niveau de vie médian** : indicateur INSEE au niveau communal, en euros.
+- **Commune à forte pauvreté** : commune dont le taux de pauvreté dépasse le taux national (valeur relevée dans Filosofi).
+- **Quintile de pauvreté** (Q1 à Q5) : rang de la commune dans la distribution du taux de pauvreté sur le périmètre d'analyse (Q5 = taux le plus élevé). Les quintiles sont calculés sur les communes, sans pondération par la population.
+- **Communes de profil proche :** communes du même quintile de pauvreté, de la même classe de rigueur climatique et de la même tranche de nombre de diagnostics.
+
+**Indicateur de parc locatif (source 5.4)**
+- **Part de ménages locataires** : nombre de résidences principales occupées par des locataires / nombre de résidences principales × 100.
+
+**Indicateur climatique (source 5.5)**
+- **DJU moyens de chauffage** : pour chaque jour de la saison de chauffe, écart entre un seuil de température et la température du jour lorsque celle-ci est inférieure au seuil ; somme par hiver, puis moyenne des cinq hivers 2021-22 à 2025-26 (en degrés-jours). Le seuil et la saison suivent la méthode du SDES et sont documentés dans `docs/methodology.md`.
+- **Classe de rigueur climatique** : doux, moyen ou rude, selon les terciles des DJU moyens sur le périmètre d'analyse.
+
+**Indicateurs de qualité**
+- **Taux d'appariement** de chaque jointure (communes retrouvées / communes du périmètre).
+- **Nombre de communes disposant de tous les indicateurs.**
+- **Seuil minimal de diagnostics** pour afficher une part : fixé après exploration de la distribution réelle, puis documenté.
 
 ### 8.3 Analyse statistique
 
@@ -333,10 +369,15 @@ DataViz-Passoires-Thermiques/
 │   ├── social-analysis.js
 │   ├── regulation.js
 │   └── simulator.js
+├── scripts/
+|   ├── prepare_data.py
 ├── data/
+|   ├── raw (non versionné)
 │   ├── processed/
 │   │   ├── dpe_communes.csv
 │   │   ├── filosofi_communes.csv
+|   |   ├── recensement_communes.csv
+|   |   ├── meteo_dju_communes.csv
 │   │   └── dpe_social_joined.csv
 │   └── geo/
 │       └── communes.geojson
@@ -367,7 +408,7 @@ Les fichiers volumineux ou soumis à des contraintes de diffusion ne seront pas 
 - adaptation aux écrans d'ordinateur et de tablette ;
 - message explicite lorsqu'une donnée est indisponible.
 
-## 9. Organisation du groupe
+## 10. Organisation du groupe
 
 ### Communication et suivi
 
@@ -400,7 +441,7 @@ contrôles | Aurore Takouezim | |
 - session 5 : développement et intégration ;
 - session 6 : tests, corrections et préparation de la démonstration.
 
-## 10. Esquisses et maquettes finales
+## 11. Esquisses et maquettes finales
 
 Les premières maquettes devront représenter :
 
@@ -412,7 +453,7 @@ Les premières maquettes devront représenter :
 
 Les maquettes finales seront ajoutées dans ce dépôt ou dans le wiki avec des captures et une courte explication des interactions.
 
-## 11. Risques, limites et précautions
+## 12. Risques, limites et précautions
 
 | Risque | Conséquence | Réponse prévue |
 |---|---|---|
@@ -425,7 +466,7 @@ Les maquettes finales seront ajoutées dans ce dépôt ou dans le wiki avec des 
 | Simulateur trop ambitieux | Résultats irréalistes | Limiter le prototype à des hypothèses simples et explicites |
 | Évolution de la réglementation | Informations obsolètes | Vérifier les sources officielles avant le rendu |
 
-## 12. Livrables attendus
+## 13. Livrables attendus
 
 - document de cadrage publié dans le wiki GitHub ;
 - cahier d'avancement mis à jour à chaque étape ;
@@ -438,7 +479,7 @@ Les maquettes finales seront ajoutées dans ce dépôt ou dans le wiki avec des 
 - présentation orale et démonstration du fonctionnement ;
 - bilan des limites et pistes d'amélioration.
 
-## 13. Critères de réussite
+## 14. Critères de réussite
 
 Le projet sera considéré comme réussi si :
 
@@ -451,7 +492,7 @@ Le projet sera considéré comme réussi si :
 7. les limites méthodologiques sont visibles ;
 8. l'application est accessible en ligne et fonctionne sans outil de visualisation autre que D3.js pour les graphiques.
 
-## 14. Conclusion
+## 15. Conclusion
 
 THERMO-DATA ambitionne de rendre compréhensible un enjeu complexe en reliant trois dimensions : la performance énergétique des logements diagnostiqués, la situation socio-économique des territoires et les échéances réglementaires. La carte permettra de localiser les disparités, l'analyse statistique d'explorer les associations entre revenus et DPE, et le simulateur de tester des scénarios pédagogiques.
 
@@ -480,5 +521,5 @@ La valeur ajoutée du projet ne résidera pas uniquement dans la quantité de do
 ### Réglementation
 - Service-Public — DPE : https://www.service-public.fr/particuliers/actualites/A14608
 - Service-Public — Logement décent : https://www.service-public.fr/particuliers/vosdroits/F35978
+- Service Public / Direction de l'information légale et administrative : https://www.service-public.gouv.fr/particuliers/actualites/A17975
 
-*Document de travail : les choix de périmètre, les millésimes, les variables effectivement disponibles et les membres responsables devront être confirmés après inspection des fichiers sources et validation collective.*
